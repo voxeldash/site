@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMING ZONE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid #ff2525;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ff2525;
+    text-shadow: 0 0 12px red;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #00eaff;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg,#111,#202020,#080808);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px red;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+.games {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.games h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+    color: #00eaff;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.game-card {
+    background: #151515;
+    width: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff2525;
+    box-shadow: 0 0 20px #ff2525;
+}
+
+.game-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.game-card h3 {
+    padding: 18px;
+}
+
+button {
+    background: #ff2525;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    background: #00eaff;
+    color: black;
+}
+
+.live-section {
+    padding: 70px 8%;
+    text-align: center;
+    background: #0d0d0d;
+    border-top: 1px solid #00ff66;
+}
+
+.live-title {
+    color: #00ff66;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+.live-dot {
+    color: red;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .2; }
+}
+
+.live-card {
+    background: #151515;
+    width: 280px;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.live-card:hover {
+    border-color: #00ff66;
+    box-shadow: 0 0 18px #00ff66;
+}
+
+.live-card p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.profile {
+    text-align: center;
+    padding: 90px 20px;
+    background: #111;
+    border-top: 2px solid #00eaff;
+}
+
+.profile h2 {
+    font-size: 38px;
+    color: #00eaff;
+    margin-bottom: 25px;
+}
+
+.coming {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ff2525;
+    text-shadow: 0 0 15px red;
+}
+
+/* ACCOUNT */
+
+.login-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#080808,#151515);
+    border-top: 2px solid #ff2525;
+}
+
+.login-section h2 {
+    color: #00eaff;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.login-box, #userPanel {
+    background: #151515;
+    max-width: 380px;
+    margin: auto;
+    padding: 35px 25px;
+    border: 1px solid #00eaff;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #003b45;
+}
+
+.login-box h3 {
+    color: #ff2525;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #080808;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 7px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 8px #00eaff;
+}
+
+.login-box button {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.switch-text {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.switch-text span {
+    color: #00eaff;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 15px;
+    color: #ffff00;
+    line-height: 1.5;
+}
+
+#userPanel {
+    display: none;
+    border-color: #00ff66;
+    box-shadow: 0 0 20px #00ff66;
+}
+
+#userPanel h3 {
+    color: #00ff66;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GAMING ZONE</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#games">GAMES</a>
+        <a href="#news">NEWS</a>
+        <a href="#live">LIVE</a>
+        <a href="#profile">CS2 PROFILE</a>
+        <a href="#account">LOGIN</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>WELCOME TO GAMING ZONE</h1>
+    <p>Your Ultimate Gaming World</p>
+</section>
+
+<section class="games" id="games">
+    <h2>MY GAMES</h2>
+
+    <div class="game-container">
+
+        <div class="game-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMAShPOSbl9a1r5BHyRed8H6ApwX_yYu7iaGLpJi2201ome1Mh6naGtsw&s=10"
+                 alt="Minecraft Creepers">
+            <h3>MINECRAFT</h3>
+            <button onclick="alert('Minecraft')">EXPLORE</button>
+        </div>
+
+        <div class="game-card">
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg"
+                 alt="Counter Strike 2">
+            <h3>COUNTER-STRIKE 2</h3>
+            <button onclick="location.href='#profile'">VIEW PROFILE</button>
+        </div>
+
+        <div class="game-card">
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"
+                 alt="GTA V">
+            <h3>GTA V</h3>
+            <button onclick="alert('GTA V')">EXPLORE</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="games" id="news">
+    <h2 style="color:#ff2525;">GAMING NEWS</h2>
+
+    <div class="game-container">
+
+        <div class="game-card">
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg"
+                 alt="CS2">
+            <h3>CS2 NEWS</h3>
+            <p style="color:#00eaff;padding:15px;">
+                NEW UPDATES COMING SOON
+            </p>
+        </div>
+
+        <div class="game-card">
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"
+                 alt="GTA">
+            <h3>GTA NEWS</h3>
+            <p style="color:#00ff66;padding:15px;">
+                MORE NEWS COMING SOON
+            </p>
+        </div>
+
+        <div class="game-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMAShPOSbl9a1r5BHyRed8H6ApwX_yYu7iaGLpJi2201ome1Mh6naGtsw&s=10"
+                 alt="Minecraft">
+            <h3>MINECRAFT NEWS</h3>
+            <p style="color:#ffff00;padding:15px;">
+                NEW ADVENTURES COMING SOON
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="live-section" id="live">
+
+    <h2 class="live-title">
+        <span class="live-dot">● LIVE</span>
+        GAMING UPDATES
+    </h2>
+
+    <button onclick="changeLanguage('en')">🇬🇧 English</button>
+    <button onclick="changeLanguage('fa')">🇮🇷 فارسی</button>
+
+    <div class="game-container" style="margin-top:30px;">
+
+        <div class="live-card">
+            <h3 id="liveTitle1" style="color:#00eaff;">CS2 LIVE</h3>
+            <p id="liveText1">Latest CS2 updates coming soon!</p>
+        </div>
+
+        <div class="live-card">
+            <h3 id="liveTitle2" style="color:#00ff66;">MINECRAFT LIVE</h3>
+            <p id="liveText2">New Minecraft adventures coming soon!</p>
+        </div>
+
+        <div class="live-card">
+            <h3 id="liveTitle3" style="color:#ffff00;">GTA V LIVE</h3>
+            <p id="liveText3">GTA news coming soon!</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="profile" id="profile">
+    <h2>CS2 PROFILE</h2>
+    <div class="coming">COMING SOON</div>
+    <p style="color:#aaa;margin-top:15px;">
+        Profile stats and match history coming soon...
+    </p>
+</section>
+
+<!-- LOGIN & REGISTER -->
+
+<section class="login-section" id="account">
+
+    <h2>GAMING ZONE ACCOUNT</h2>
+
+    <div class="login-box" id="authBox">
+
+        <h3 id="formTitle">LOGIN</h3>
+
+        <form id="authForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+                minlength="3"
+                maxlength="20"
+                autocomplete="username"
+                required>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password (at least 6 characters)"
+                minlength="6"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit" id="submitButton">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p class="switch-text" id="switchText">
+            Don't have an account?
+            <span onclick="showRegister()">REGISTER</span>
+        </p>
+
+        <p id="message" role="status"></p>
+
+    </div>
+
+    <div id="userPanel">
+        <h3>WELCOME TO GAMING ZONE!</h3>
+        <p id="welcomeText"></p>
+        <button onclick="logout()">LOGOUT</button>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 GAMING ZONE | ALL RIGHTS RESERVED
+</footer>
+
+<script>
+
+// LANGUAGE
+
+function changeLanguage(lang) {
+    if (lang === 'fa') {
+        document.getElementById('liveTitle1').innerText = 'اخبار زنده CS2';
+        document.getElementById('liveTitle2').innerText = 'اخبار زنده ماینکرفت';
+        document.getElementById('liveTitle3').innerText = 'اخبار زنده GTA V';
+
+        document.getElementById('liveText1').innerText = 'اخبار جدید CS2 به زودی!';
+        document.getElementById('liveText2').innerText = 'ماجراجویی‌های جدید ماینکرفت به زودی!';
+        document.getElementById('liveText3').innerText = 'اخبار GTA به زودی!';
+    } else {
+        document.getElementById('liveTitle1').innerText = 'CS2 LIVE';
+        document.getElementById('liveTitle2').innerText = 'MINECRAFT LIVE';
+        document.getElementById('liveTitle3').innerText = 'GTA V LIVE';
+
+        document.getElementById('liveText1').innerText = 'Latest CS2 updates coming soon!';
+        document.getElementById('liveText2').innerText = 'New Minecraft adventures coming soon!';
+        document.getElementById('liveText3').innerText = 'GTA news coming soon!';
+    }
+}
+
+// ACCOUNT SYSTEM - DEMO ONLY
+
+const STORAGE_KEY = 'gamingZoneDemoAccounts';
+const SESSION_KEY = 'gamingZoneDemoCurrentUser';
+
+let registerMode = false;
+
+function getAccounts() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function showMessage(message, color = '#ffff00') {
+    const box = document.getElementById('message');
+    box.innerText = message;
+    box.style.color = color;
+}
+
+function showRegister() {
+    registerMode = true;
+
+    document.getElementById('formTitle').innerText = 'REGISTER';
+    document.getElementById('submitButton').innerText = 'CREATE ACCOUNT';
+    document.getElementById('password').autocomplete = 'new-password';
+
+    document.getElementById('switchText').innerHTML =
+        'Already have an account? <span onclick="showLogin()">LOGIN</span>';
+
+    showMessage('Create your new gaming account!');
+}
+
+function showLogin() {
+    registerMode = false;
+
+    document.getElementById('formTitle').innerText = 'LOGIN';
+    document.getElementById('submitButton').innerText = 'LOGIN';
+    document.getElementById('password').autocomplete = 'current-password';
+
+    document.getElementById('switchText').innerHTML =
+        'Don\\'t have an account? <span onclick="showRegister()">REGISTER</span>';
+
+    showMessage('Enter your username and password.');
+}
+
+document.getElementById('authForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (username.length < 3 || username.length > 20) {
+        showMessage('Username must be 3 to 20 characters!', '#ff5555');
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage('Password must have at least 6 characters!', '#ff5555');
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    if (registerMode) {
+
+        if (accounts[username]) {
+            showMessage('Username already exists! Try another one.', '#ff5555');
+            return;
+        }
+
+        accounts[username] = password;
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+        } catch (error) {
+            showMessage('Browser storage is unavailable!', '#ff5555');
+            return;
+        }
+
+        showMessage('ACCOUNT CREATED SUCCESSFULLY! Now login.', '#00ff66');
+
+        registerMode = false;
+        document.getElementById('formTitle').innerText = 'LOGIN';
+        document.getElementById('submitButton').innerText = 'LOGIN';
+        document.getElementById('password').value = '';
+        document.getElementById('password').autocomplete = 'current-password';
+
+        document.getElementById('switchText').innerHTML =
+            'Don\\'t have an account? <span onclick="showRegister()">REGISTER</span>';
+
+    } else {
+
+        if (accounts[username] && accounts[username] === password) {
+
+            try {
+                localStorage.setItem(SESSION_KEY, username);
+            } catch (error) {
+                showMessage('Browser storage is unavailable!', '#ff5555');
+                return;
+            }
+
+            showUserPanel(username);
+
+        } else {
+            showMessage('Wrong username or password!', '#ff5555');
+        }
+    }
+});
+
+function showUserPanel(username) {
+    document.getElementById('authBox').style.display = 'none';
+    document.getElementById('userPanel').style.display = 'block';
+
+    document.getElementById('welcomeText').innerText =
+        'Welcome, ' + username + '!';
+
+    document.getElementById('userPanel').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function logout() {
+    localStorage.removeItem(SESSION_KEY);
+
+    document.getElementById('authBox').style.display = 'block';
+    document.getElementById('userPanel').style.display = 'none';
+
+    document.getElementById('authForm').reset();
+
+    showLogin();
+}
+
+// RESTORE LOGIN AFTER REFRESH
+
+window.addEventListener('DOMContentLoaded', function() {
+    const savedUser = localStorage.getItem(SESSION_KEY);
+    const accounts = getAccounts();
+
+    if (savedUser && accounts[savedUser]) {
+        showUserPanel(savedUser);
+    }
+});
+
+</script>
+
+</body>
+</html>
